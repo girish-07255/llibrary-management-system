@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books - Library Management</title>
+  <link rel="stylesheet" href="style2.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+  <style>
+    /* Inline styles just for quick preview — keep in style2.css ideally */
+    .book-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .book-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      width: 220px;
+      overflow: hidden;
+      transition: 0.3s ease;
+      text-align: center;
+    }
+
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .book-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+    }
+
+    .book-card h4 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .book-card p {
+      font-size: 14px;
+      color: #666;
+      padding: 0 10px 10px;
+    }
+
+    #buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .button-value {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      margin: 4px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .button-value:hover {
+      background-color: #02032a;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="navbar"></div>
+
+  <div class="wrapper">
+    <h2>Our Book Collection</h2>
+    <div id="search-container">
+      <input type="search" id="search-input" placeholder="Search book title..." />
+      <button id="search">Search</button>
+    </div>
+
+    <div id="buttons">
+      <button class="button-value" onclick="filterProduct('all')">All</button>
+      <button class="button-value" onclick="filterProduct('Basic')">Basic</button>
+      <button class="button-value" onclick="filterProduct('IT')">IT</button>
+      <button class="button-value" onclick="filterProduct('CSE')">CSE</button>
+      <button class="button-value" onclick="filterProduct('ISE')">ISE</button>
+      <button class="button-value" onclick="filterProduct('Novel')">Novel</button>
+      <button class="button-value" onclick="filterProduct('Fantasy')">Fantasy</button>
+    </div>
+
+    <!-- Books Grid -->
+    <div id="Books" class="book-container">
+      <!-- Book cards -->
+      <div class="book-card Basic">
+        <img src="https://images-na.ssl-images-amazon.com/images/I/51Zymoq7UnL._SX379_BO1,204,203,200_.jpg" alt="C Programming">
+        <h4>Let Us C</h4>
+        <p>By Yashavant Kanetkar<br>Category: Basic</p>
+      </div>
+
+      <div class="book-card IT">
+        <img src="https://m.media-amazon.com/images/I/71aFt4+OTOL._AC_UF1000,1000_QL80_.jpg" alt="Python">
+        <h4>Python Crash Course</h4>
+        <p>By Eric Matthes<br>Category: IT</p>
+      </div>
+
+      <div class="book-card CSE">
+        <img src="https://m.media-amazon.com/images/I/81kqrwS1nNL.jpg" alt="Algorithms">
+        <h4>Introduction to Algorithms</h4>
+        <p>By Cormen, Leiserson, Rivest, Stein<br>Category: CSE</p>
+      </div>
+
+      <div class="book-card ISE">
+        <img src="https://m.media-amazon.com/images/I/71g2ednj0JL._AC_UF1000,1000_QL80_.jpg" alt="Data Science">
+        <h4>Data Science from Scratch</h4>
+        <p>By Joel Grus<br>Category: ISE</p>
+      </div>
+
+      <div class="book-card Novel">
+        <img src="https://m.media-amazon.com/images/I/71UwSHSZRnS.jpg" alt="Novel">
+        <h4>The Alchemist</h4>
+        <p>By Paulo Coelho<br>Category: Novel</p>
+      </div>
+
+      <div class="book-card Fantasy">
+        <img src="https://m.media-amazon.com/images/I/81YOuOGFCJL.jpg" alt="Fantasy">
+        <h4>Harry Potter</h4>
+        <p>By J.K. Rowling<br>Category: Fantasy</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <script>
+    // Navbar and footer
+    $(function () {
+      $("#navbar").load("navbar.html");
+      $("#footer").load("footer.html");
+    });
+
+    // Filtering books by category
+    function filterProduct(value) {
+      let elements = document.querySelectorAll(".book-card");
+      elements.forEach((element) => {
+        if (value === "all" || element.classList.contains(value)) {
+          element.style.display = "block";
+        } else {
+          element.style.display = "none";
+        }
+      });
+    }
+
+    // Search by title
+    document.getElementById("search").addEventListener("click", () => {
+      let searchInput = document.getElementById("search-input").value.toLowerCase();
+      let books = document.querySelectorAll(".book-card");
+
+      books.forEach((book) => {
+        let title = book.querySelector("h4").innerText.toLowerCase();
+        if (title.includes(searchInput)) {
+          book.style.display = "block";
+        } else {
+          book.style.display = "none";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
